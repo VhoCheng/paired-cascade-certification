@@ -1,0 +1,74 @@
+[
+  {
+    "case": "ieee57",
+    "method": "full",
+    "n_configs": 4,
+    "repetitions": 4,
+    "gap_mean_config_median": 0.25388316781528614,
+    "time_mean_config_median": 61.230672847596,
+    "mean_within_config_gap_range": 0.003711150141728764
+  },
+  {
+    "case": "ieee57",
+    "method": "budgeted",
+    "n_configs": 4,
+    "repetitions": 4,
+    "gap_mean_config_median": 0.13640696851621803,
+    "time_mean_config_median": 62.66552766127279,
+    "mean_within_config_gap_range": 0.00969209814563483
+  },
+  {
+    "case": "ieee57",
+    "method": "area_fast",
+    "n_configs": 4,
+    "repetitions": 4,
+    "gap_mean_config_median": 0.10954425742221421,
+    "time_mean_config_median": 62.97258197324118,
+    "mean_within_config_gap_range": 0.003390038321515479
+  },
+  {
+    "case": "ieee57",
+    "method": "frontier_area",
+    "n_configs": 4,
+    "repetitions": 4,
+    "gap_mean_config_median": 2.0250467969162855e-13,
+    "time_mean_config_median": 43.161327028181404,
+    "mean_within_config_gap_range": 0.017645569158465838
+  },
+  {
+    "case": "ieee118",
+    "method": "full",
+    "n_configs": 4,
+    "repetitions": 4,
+    "gap_mean_config_median": 0.7000059380117611,
+    "time_mean_config_median": 45.971687842335086,
+    "mean_within_config_gap_range": 0.0006504539111285568
+  },
+  {
+    "case": "ieee118",
+    "method": "budgeted",
+    "n_configs": 4,
+    "repetitions": 4,
+    "gap_mean_config_median": 0.6929290570693262,
+    "time_mean_config_median": 46.583022377686575,
+    "mean_within_config_gap_range": 0.007034338005083796
+  },
+  {
+    "case": "ieee118",
+    "method": "area_fast",
+    "n_configs": 4,
+    "repetitions": 4,
+    "gap_mean_config_median": 0.7052945003881905,
+    "time_mean_config_median": 46.86540588346543,
+    "mean_within_config_gap_range": 0.009210866719956579
+  },
+  {
+    "case": "ieee118",
+    "method": "frontier_area",
+    "n_configs": 4,
+    "repetitions": 4,
+    "gap_mean_config_median": 0.7228602310190694,
+    "time_mean_config_median": 192.7136514497106,
+    "mean_within_config_gap_range": 0.0024977611251028875
+  }
+]

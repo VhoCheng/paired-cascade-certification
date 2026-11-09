@@ -1,0 +1,11 @@
+{
+  "smoke_methods": [
+    "budgeted",
+    "full",
+    "no_cancel",
+    "no_physics"
+  ],
+  "all_passed": true,
+  "certificate_errors": 0,
+  "scope": "Small example execution checks; not a rerun of published experimental matrices."
+}
