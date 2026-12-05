@@ -1,0 +1,11 @@
+deadline,method,exclude,clear,pending,states_with_exclusion
+1.0,paired,11,0,37,8
+1.0,resolved,6,0,42,4
+1.0,wait,0,0,48,0
+1.0,sobol,19,0,29,13
+1.0,local,23,0,25,15
+3.0,paired,30,12,6,17
+3.0,resolved,30,12,6,17
+3.0,wait,16,12,20,12
+3.0,sobol,27,0,21,16
+3.0,local,27,0,21,16

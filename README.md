@@ -1,77 +1,33 @@
-# Paired partial-cascade decision certification
+# Screening corrective line openings during a transmission disturbance using partial cascade simulations
 
-Compact code-and-figure release accompanying **Certifying grid-hardening decisions under protection uncertainty using paired partial cascades**.
+After a line trips, opening another line may relieve present loading while changing how much demand will remain supplied if a second outage occurs. This project compares two switching actions on the same post-outage network. The operator can compare any number of feasible alternatives with the same proposal. A pair comprises two whole-network simulations under the same prospective outage and relay settings.
 
-This repository focuses on three contributions:
-1. Physical continuation bounds and residual-state cancellation on paired unfinished cascades.
-2. Shared-threshold aggregation for fixed-action minimax-regret bounds.
-3. Cost-aware global refresh and evidence-preserving caches.
+![Switching review after an observed line outage](figures/switching-workflow.jpg)
 
-![Framework](figures/01_framework.png)
+## One incident on IEEE 57
 
-## Contents
+Line 3 has tripped. The operator can keep the remaining topology or open line 32. Both actions pass the present-state AC screen. The loss comparison follows subsequent overload trips in a DC cascade model.
 
-- `src/`: the core solver and its import dependencies, plus weighted same-forest certification.
-- `run_demo.py`: runnable CPU example with explicit resource limits.
-- `examples/`: one frozen IEEE57 configuration (JSON metadata + NPZ arrays).
-- `figures/`: framework and six selected experimental figures.
-- `results/`: compact aggregate tables for the factorial, weighted, independent-confirmation and repeated-run studies.
-- `SOURCE_MANIFEST.json`: SHA256 hashes of the core source snapshot.
+At 2% lower demand and scheduled generation, seven equally weighted continuations were replayed at one common pair of relay settings. Their mean additional unserved demand was **55.91 MW** for keeping the topology relative to opening line 32. A single realizable setting above the 50 MW allowance suffices to exclude that alternative under the model. The example uses the reported adverse setting for this operating point.
 
-This is a deliberately compact release. It does not contain every experimental configuration, raw forest, historical source version or the complete paper. The selected static figures report the original study; running the small demo is an execution check, not a reproduction of all their numbers. The framework is a schematic illustration, not an exact IEEE network layout.
+Run the example with Python 3 from the repository root:
 
-## Quick start
-
-Use Python 3.10+ on Linux or macOS with a CPU. Install the dependencies in an environment:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python run_demo.py --output outputs/demo_budgeted
+```sh
+python3 review_example.py
 ```
 
-For the periodic comparator or individual information ablations:
+The example reads [seven contingency outcomes](data/ieee57-line3.csv). The identifier 0 denotes no further outage. The two loss columns contain terminal unserved demand in MW. The script checks the shared settings and calculates the signed, equally weighted difference from those recorded outcomes.
 
-```bash
-python run_demo.py --method full --output outputs/demo_periodic
-python run_demo.py --method no_cancel --output outputs/demo_no_cancel
-python run_demo.py --method no_physics --output outputs/demo_no_physics
-```
+## When can the comparison stop?
 
-These short defaults use 64 DC solves/expansions and a 5-second soft search limit. Increase them explicitly, for example `--dc-cap 4096 --steps 1000000 --seconds 60`. Final certification and audit add time beyond the search allowance. Each invocation uses a fresh output directory. Run methods in separate processes: the implementation installs process-local solver caps. Numerical libraries use one thread per process.
+In the memoryless overload model, two actions that reach the same surviving topology and ratings at a common setting have the same future terminal loss. This can settle the difference while further lines still trip. In the IEEE 118 replay, 1,322 of the 1,485 matched-state stops were followed by additional line trips in the independently completed trajectories. The [matched-state data](data/matched-states.csv) give the operating state, setting index, number of stops, number followed by a later trip, work with the stopping rule off/on, comparison counts and maximum loss error in MW.
 
-The no-cancellation/no-physics demo modes change the search evidence and may change its trajectory. They are not the identical-forest factorial intervention used in the paper; that separate implementation is provided as `src/weighted_certificate.py` for use with retained in-memory forests.
+![IEEE 118 matched-state replay](figures/matched-states.png)
 
-## Code map
+## What arrives before the review deadline?
 
-| Module | Purpose |
-|---|---|
-| `paired_frontier.py` | Joint relay-event partitions and partial paired states |
-| `cost_scheduler.py` | Measured-cost global-refresh scheduling |
-| `optimized_scheduler.py`, `priority_frontier.py` | Witness and area-priority expansion |
-| `pair_atlas.py`, `fast_atlas.py`, `indexed_atlas.py` | Global shared-parameter certification |
-| `loss_coalescing.py` | Equal-bound rectangle coalescing |
-| `scale_model.py`, `phase1_reference.py`, `frozen.py` | DC cascade semantics and frozen model loading |
-| `weighted_certificate.py` | Same-forest factorial and fixed-weight recertification |
-| `run_optimized.py` | Solver orchestration and audit |
+The separate equal-time comparison used eight CPU workers per method on 22 IEEE 57 operating states with 48 alternatives. At one second the completed-cascade global and local search excluded 23 alternatives and the paired bounds excluded 11. At three seconds the paired bounds had excluded 30 and cleared 12. Each completed-sampling method had excluded 27. The endpoints are recorded in the [deadline table](data/reporting-deadlines.csv). The method labels are paired bounds (paired), resolved regions only (resolved), completion only (wait), Sobol sampling (sobol), and global and local search (local).
 
-## Figures
+![Decisions received with equal processor allocations](figures/time-to-verdict.png)
 
-1. Engineering framework: physical inputs, paired evidence, decision certificate and computation feedback.
-2. Same-evidence physical-bound/cancellation factorial.
-3. Shared versus separate-scenario upper bounds with three fixed weight profiles.
-4. Fresh mandatory-action confirmation under time/solve budgets.
-5. Computation-cost decomposition.
-6. External sampled-minimax comparisons.
-7. Execution-order repeatability control.
-
-Time allowances are soft search budgets; reported total times include final certification. Repeated runs are not independent seeds. The results do not establish universal superiority over every comparator.
-
-## Provenance
-
-The source is extracted without algorithm changes from the completed experiment snapshots; the example is frozen benchmark-derived data. NumPy, SciPy and PYPOWER are external dependencies, not vendored here. The original benchmark uses MATPOWER/PYPOWER case conventions; preserve and consult their applicable notices and terms when reusing benchmark data.
-
-The explanatory framework was prepared with OpenAI image_gen under manuscript-based direction and revised for scientific consistency. Its devices and intervals are schematic; it is a raster illustration. Exact formulas and assumptions are in the accompanying manuscript.
-
-The repository URL, publication DOI and full public-reuse license have not been invented or assigned by this package. Add the chosen project metadata when publishing. The manuscript's public repository link will be inserted after the authors provide it.
+These judgments apply to the tested operating states and DC overload assumptions. The separate quasi-steady AC replay left all 48 comparisons pending at the 50 MW allowance. Further study data are available from the corresponding author on request.
